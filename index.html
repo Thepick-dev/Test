@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LMS12</title>
+<style>
+  /* --- Self-contained, raw-preview-safe minimalist Impact-italic style --- */
+  :root{
+    --bg:#ffffff;
+    --black:#000000;
+    --muted:#666666;
+    --neon-a:#00ffe1; /* aqua */
+    --neon-b:#ff4dff; /* magenta */
+    --btn-size: min(240px, 34vw);
+  }
+  /* Reset */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--black);
+    font-family: Impact, Haettenschweiler, 'Arial Black', 'Segoe UI Black', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-style:italic; /* force italic look */
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    text-rendering:optimizeLegibility;
+    -webkit-text-size-adjust:100%;
+  }
+
+  /* Top navigation (minimal, right aligned) */
+  header{
+    width:100%;
+    padding:18px 28px;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+  }
+  .top-nav{display:flex;gap:20px}
+  .top-nav a{
+    font-weight:700;
+    font-size:14px;
+    color:var(--black);
+    text-decoration:none;
+    letter-spacing:0.03em;
+    opacity:0.95;
+  }
+  .top-nav a:hover{ color:var(--neon-a); }
+
+  /* Center content */
+  main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+    gap:28px;
+  }
+
+  /* Title - large, heavy, italic */
+  .brand{
+    display:block;
+    font-size:clamp(48px, 12vw, 128px);
+    line-height:0.85;
+    letter-spacing:0.02em;
+    color:var(--black);
+    text-align:center;
+    transform:skewX(-6deg);       /* dramatic tilt to mimic impact-italic */
+    -webkit-transform:skewX(-6deg);
+    margin-top:6px;
+    margin-bottom:6px;
+    font-weight:900;
+  }
+
+  /* Decorative small neon marks */
+  .accents{ display:flex; gap:12px; align-items:center; justify-content:center; }
+  .accent-blob{
+    width:12px; height:12px; border-radius:50%;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  }
+  .accent-a{ background:var(--neon-a); }
+  .accent-b{ background:var(--neon-b); }
+
+  /* Buttons grid - three large black squares, white text */
+  .btn-grid{
+    display:flex;
+    gap:28px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .square-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:var(--black);
+    color:#fff;
+    text-decoration:none;
+    font-weight:900;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    border-radius:8px;
+    width:var(--btn-size);
+    aspect-ratio:1/1; /* keep square */
+    box-shadow: 0 18px 40px rgba(0,0,0,0.14);
+    transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease, background .18s ease;
+    position:relative;
+    overflow:hidden;
+    font-size:clamp(14px, 2.6vw, 18px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .square-btn span{ transform:translateY(-2px); display:block; }
+
+  /* Neon hover edge glow variants */
+  .square-btn.neon-a:hover{
+    transform:translateY(-8px) scale(1.02);
+    background:linear-gradient(180deg, #000 0%, #000 70%);
+    box-shadow: 0 36px 70px rgba(0,255,225,0.08);
+  }
+  .square-btn.neon-b:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow: 0 36px 70px rgba(255,77,255,0.08);
+  }
+
+  /* subtle active press for mobile */
+  .square-btn:active{ transform: translateY(-2px) scale(0.995); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+
+  /* Bottom nav - simple centered links */
+  footer{
+    width:100%;
+    padding:14px 18px;
+    border-top:1px solid rgba(0,0,0,0.04);
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    align-items:center;
+  }
+  footer a{ font-weight:700; color:var(--muted); text-decoration:none; font-size:13px; }
+  footer a:hover{ color:var(--neon-b); }
+
+  /* Responsive tweaks */
+  @media (max-width:720px){
+    header{ padding:12px 16px }
+    footer{ padding:12px 16px }
+    .btn-grid{ gap:18px }
+    :root{ --btn-size: min(280px, 46vw); }
+    .brand{ font-size: clamp(36px, 16vw, 72px) }
+  }
+</style>
+</head>
+<body>
+
+  <!-- top nav -->
+  <header>
+    <nav class="top-nav" aria-label="Top navigation">
+      <a href="#predict">Predict</a>
+      <a href="#standings">Standings</a>
+      <a href="#updates">Updates</a>
+    </nav>
+  </header>
+
+  <!-- main -->
+  <main>
+    <div class="brand" aria-hidden="false">LMS12</div>
+
+    <div class="accents" aria-hidden="true">
+      <div class="accent-blob accent-a" title="accent"></div>
+      <div class="accent-blob accent-b" title="accent"></div>
+    </div>
+
+    <nav class="btn-grid" role="navigation" aria-label="Primary actions">
+      <a id="predict" class="square-btn neon-a" href="#predict" aria-label="Predict"><span>PREDICT</span></a>
+      <a id="standings" class="square-btn" href="#standings" aria-label="Standings"><span>STANDINGS</span></a>
+      <a id="updates" class="square-btn neon-b" href="#updates" aria-label="Updates"><span>UPDATES</span></a>
+    </nav>
+  </main>
+
+  <!-- bottom nav -->
+  <footer aria-label="Footer navigation">
+    <a href="#predict">Predict</a>
+    <a href="#standings">Standings</a>
+    <a href="#rules">Rules</a>
+    <a href="#updates">Updates</a>
+  </footer>
+
+</body>
+</html>
